@@ -1,0 +1,38 @@
+[core]
+fps = 1
+ocr_lang = "eng"
+thresholds_delta_percent = 2
+
+[regions.hp]
+x1 = 100
+y1 = 100
+x2 = 180
+y2 = 120
+threshold = 0.6
+ocr = false
+
+[regions.mana]
+x1 = 100
+y1 = 130
+x2 = 180
+y2 = 150
+threshold = 0.6
+ocr = false
+
+[regions.coords]
+x1 = 500
+y1 = 500
+x2 = 620
+y2 = 524
+ocr = true
+lang = "eng"
+
+[license_check]
+enabled = false
+check_url = "https://example.com/api/subscription/check"
+check_interval_seconds = 86400
+
+[calibration]
+scale = 1.0
+
+

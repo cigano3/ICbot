@@ -1,0 +1,62 @@
+[tool.poetry]
+name = "ic-bot-tibia"
+version = "0.1.0"
+description = "Modular, safe, and testable bot core with plugin sandbox (MVP)"
+authors = ["Your Name <you@example.com>"]
+license = "MIT"
+readme = "README.md"
+packages = [{ include = "bot" }]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+aiosqlite = "^0.20.0"
+typer = {version = "^0.12.5", extras=["all"]}
+fastapi = "^0.115.0"
+uvicorn = {version = "^0.30.0", extras=["standard"]}
+tomli = "^2.0.1"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.3.2"
+pytest-asyncio = "^0.23.8"
+mypy = "^1.11.1"
+black = "^24.8.0"
+ruff = "^0.6.4"
+isort = "^5.13.2"
+pre-commit = "^3.8.0"
+build = "^1.2.2.post1"
+
+[build-system]
+requires = ["poetry-core>=1.9.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+select = ["E", "F", "I", "B", "UP", "N", "ANN", "C90"]
+ignore = ["ANN101", "ANN102"]
+
+[tool.ruff.isort]
+known-first-party = ["bot"]
+profile = "black"
+
+[tool.mypy]
+python_version = "3.11"
+plugins = []
+warn_unused_configs = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+disallow_untyped_defs = true
+no_implicit_optional = true
+strict_equality = true
+check_untyped_defs = true
+pretty = true
+
+[tool.pytest.ini_options]
+addopts = "-q"
+asyncio_mode = "auto"
+
+
